@@ -46,7 +46,7 @@ body.touch #mb{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 40px)}body.to
 #js .a3{left:8px;top:50%;transform:translateY(-50%)}#js .a4{right:8px;top:50%;transform:translateY(-50%)}
 #bt{position:absolute;right:calc(env(safe-area-inset-right,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:176px;height:150px}
 #bt .tb{position:absolute}
-#bR{right:0;bottom:0;width:62px;height:62px}#bE{right:72px;bottom:6px}#bF{right:8px;bottom:72px}#bC{right:70px;bottom:68px;width:50px;height:50px;font-size:10px}#bQ{right:126px;bottom:44px;width:46px;height:46px}
+#bR{right:0;bottom:0;width:62px;height:62px}#bE{right:72px;bottom:6px}#bF{right:8px;bottom:72px}#bC{right:70px;bottom:68px;width:50px;height:50px;font-size:10px}#bH{right:124px;bottom:98px;width:46px;height:46px;font-size:10px}#bH.on{border-color:var(--blood);color:#d9b4b4}#bQ{right:126px;bottom:44px;width:46px;height:46px}
 .tb{z-index:2;pointer-events:auto;touch-action:none;font:inherit;font-size:11px;color:var(--ink);width:50px;height:50px;padding:0;border-radius:50%;background:rgba(10,16,20,.4);border:1px solid var(--dim)}
 .tb:active{border-color:var(--blood);color:#d9b4b4}
 body.touch #bP{left:16px;top:calc(env(safe-area-inset-top,0px) + 40px);transform:none}
@@ -63,7 +63,7 @@ body.touch #bP{left:16px;top:calc(env(safe-area-inset-top,0px) + 40px);transform
 @media (max-height:520px){#ov{gap:6px;padding:8px;justify-content:flex-start;overflow-y:auto;touch-action:pan-y}#tt{font-size:30px}#ss,#ct{display:none}#go{padding:8px 28px;font-size:16px;flex:none}.op{padding:5px 10px;font-size:13px}}
 </style></head><body>
 <canvas id="c"></canvas><div id="jf"><canvas id="jfc" width="768" height="768"></canvas></div><div id="fl"></div><div id="rot">Putar ponsel ke mode lanskap</div>
-<div id="hud"><div id="kc">Kunci 0/3</div><div class="bar" id="bb"><i></i></div><div class="bar" id="sb"><i></i></div><div class="bar" id="mb"><i></i><u></u></div><div id="ml"></div><div id="hi"></div><div id="tc"><div id="jz"></div><div id="lz"></div><div id="js"><b class="a1">▲</b><b class="a2">▼</b><b class="a3">◀</b><b class="a4">▶</b><i></i></div><div id="bt"><button class="tb" id="bE">Pintu</button><button class="tb" id="bF">Senter</button><button class="tb" id="bR">Lari</button><button class="tb" id="bC">Jongkok</button></div><button class="tb" id="bP">Jeda</button></div></div>
+<div id="hud"><div id="kc">Kunci 0/3</div><div class="bar" id="bb"><i></i></div><div class="bar" id="sb"><i></i></div><div class="bar" id="mb"><i></i><u></u></div><div id="ml"></div><div id="hi"></div><div id="tc"><div id="jz"></div><div id="lz"></div><div id="js"><b class="a1">▲</b><b class="a2">▼</b><b class="a3">◀</b><b class="a4">▶</b><i></i></div><div id="bt"><button class="tb" id="bE">Pintu</button><button class="tb" id="bF">Senter</button><button class="tb" id="bR">Lari</button><button class="tb" id="bC">Jongkok</button><button class="tb" id="bH">Ngumpet</button></div><button class="tb" id="bP">Jeda</button></div></div>
 <div id="ov"><h1 id="tt">02.00</h1><p id="ss">Lantai tiga, sayap timur. Tiga kunci menahan pintu keluar. Mereka diam selama kau menatap. Jangan berpaling.</p><button id="go" disabled>Memuat</button><div id="sw"><div id="sel"></div><div class="sr" id="mr"><span>Mikrofon</span><button class="op" id="mbtn">Izinkan Mic</button><div id="lbar"><i></i><u></u></div><b id="lst" style="font-weight:400"></b></div><div id="sd"></div></div><pre id="ct">WASD   jalan
 Shift  lari
 F      senter
@@ -89,7 +89,7 @@ const SCREAM='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjE
 </script>
 <script>
 const $=i=>document.getElementById(i),R=Math.random,C=4,W=21,H=13,WH=3.2,K={};
-let S='menu',keys=0,bat=100,sta=100,exh=false,rest=0,fear=0,shake=0,dyT=0,hb=1,cr=8,tm=0,hadLock=false,drag=false,ht,en,A,mg,nb,BLD=null,E=null,LG,CF=1,nA=0,wt=0,told=0,told2=0,told3=0;
+let HKR=false,HID=null,NT=0,NW=0,S='menu',keys=0,bat=100,sta=100,exh=false,rest=0,fear=0,shake=0,dyT=0,hb=1,cr=8,tm=0,hadLock=false,drag=false,ht,en,A,mg,nb,BLD=null,E=null,LG,CF=1,nA=0,wt=0,told=0,told2=0,told3=0;
 const P={x:6,z:6,yaw:-Math.PI/2,pitch:0,fl:true,stepT:0,bob:0,mv:0};
 const GS=[];
 /* ---------- renderer, scene ---------- */
@@ -164,7 +164,7 @@ for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(G[z][x]===0&&((x+2*z)%4==0||(MAPID==1
  if(t>=0){const d=new THREE.Mesh(dg,rm[t]);d.rotation.x=-Math.PI/2;d.position.set(cx,.03,cz);sc.add(d);nob.push(d)}
  neon.push({x:cx,z:cz,t})}}
 const nl=[0,1,2].map(()=>{const l=new THREE.PointLight(0xbfe6ff,0,15,2);sc.add(l);return l});
-function buildMap(id){MAPID=id;G.forEach(r=>r.fill(1));rooms.length=0;LAYOUT[id]();G[6][20]=2;mkWalls();mkNeon()}
+function buildMap(id){MAPID=id;G.forEach(r=>r.fill(1));rooms.length=0;LAYOUT[id]();G[6][20]=2;mkWalls();mkNeon();if(HKR)mkHide()}
 buildMap(0);
 /* senter + lampu merah */
 const lt=new THREE.SpotLight(0xd8ecff,3.2,28,.4,.55,1.5);lt.position.set(.15,-.1,0);lt.target.position.set(0,0,-5);cam.add(lt,lt.target);
@@ -263,7 +263,7 @@ function begin(){S='play';$('ov').style.display='none';$('hud').classList.add('o
 function pause(){if(S!='play')return;S='pause';J.x=J.y=0;jid=lid=null;jhome();K.ShiftLeft=0;if(A)A.suspend();ov('Jeda','Napasmu terdengar terlalu keras.','Lanjut')}
 function lock(f){if(!f&&!TOUCH)return;try{const r=cv.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(e){}}
 function hint(t){const h=$('hi');h.textContent=t;h.style.opacity=1;clearTimeout(ht);ht=setTimeout(()=>h.style.opacity=0,2600)}
-function reset(){CH=CHARS[ci];MD=MODES[di];GH_SPEED=MD.gs;svT=0;buildMap(mi);jreset();keys=0;bat=100;sta=100;exh=false;fear=0;shake=0;P.x=6;P.z=6;P.yaw=-Math.PI/2;P.pitch=0;P.fl=true;P.mv=0;CRV=0;TCR=false;$("bC").style.borderColor="";MIC.hold=0;MIC.loud=0;
+function reset(){CH=CHARS[ci];MD=MODES[di];GH_SPEED=MD.gs;svT=0;buildMap(mi);jreset();HID=null;NT=NW=0;$('bH')&&$('bH').classList.remove('on');keys=0;bat=100;sta=100;exh=false;fear=0;shake=0;P.x=6;P.z=6;P.yaw=-Math.PI/2;P.pitch=0;P.fl=true;P.mv=0;CRV=0;TCR=false;$("bC").style.borderColor="";MIC.hold=0;MIC.loud=0;
  clearBlood();initG();
  while(itg.children.length)itg.remove(itg.children[0]);items.length=0;
  rooms.slice().sort(()=>R()-.5).forEach(([x,z],i)=>{const t=i<3?'key':'bat',m=mk(t,t=='key'?[.5,.38,.08]:[.06,.35,.12]);m.scale.setScalar(t=='key'?1.4:1.2);m.position.set(cc(x),1,cc(z));itg.add(m);items.push({m,x:cc(x),z:cc(z),t})});
@@ -271,14 +271,15 @@ function reset(){CH=CHARS[ci];MD=MODES[di];GH_SPEED=MD.gs;svT=0;buildMap(mi);jre
 $('go').onclick=()=>{ia();initMic();if(S=='pause')begin();else reset();lock();land()};
 /* ---------- input ---------- */
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement)hadLock=true;else if(hadLock&&S=='play'&&!MIC.pend)pause()});
-addEventListener('keydown',e=>{K[e.code]=1;if(S=='play'){if(e.code=='Escape')pause();if(e.code=='KeyF'){P.fl=!P.fl;nz(.05,.15,2000)}if(e.code=='KeyE')interact()}if(e.code.startsWith('Arrow')||e.code=='Space')e.preventDefault()});
+addEventListener('keydown',e=>{K[e.code]=1;if(S=='play'){if(e.code=='Escape')pause();if(e.code=='KeyF'){P.fl=!P.fl;nz(.05,.15,2000)}if(e.code=='KeyE')interact();if(e.code=='KeyH')hideToggle()}if(e.code.startsWith('Arrow')||e.code=='Space')e.preventDefault()});
 addEventListener('keyup',e=>K[e.code]=0);
-addEventListener('blur',()=>{for(const k in K)K[k]=0;if(!MIC.pend&&!TOUCH)pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&!MIC.pend)pause()});
+addEventListener('blur',()=>{for(const k in K)K[k]=0});document.addEventListener('visibilitychange',()=>{if(document.hidden&&!MIC.pend)pause()});
 const PMAX=1.2;function look(dx,dy){P.yaw-=dx;P.pitch=Math.max(-PMAX,Math.min(PMAX,P.pitch-dy))}
 addEventListener('mousemove',e=>{if(S!='play'||!(document.pointerLockElement||drag))return;const x=e.movementX||0,y=e.movementY||0;if(Math.abs(x)>250||Math.abs(y)>250)return;look(x*.0022,y*.0022)});
 cv.addEventListener('mousedown',()=>{drag=true;if(S=='play'&&!document.pointerLockElement)lock(1)});addEventListener('mouseup',()=>drag=false);
 /* ---------- kontrol sentuh: arah sama dengan mouse/keyboard ---------- */
-const TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window,J={x:0,y:0};
+let TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window,J={x:0,y:0};
+addEventListener('pointerdown',e=>{if(e.pointerType=='touch'&&!TOUCH){TOUCH=true;document.body.classList.add('touch')}try{window.focus()}catch(x){}},true);
 if(TOUCH){document.body.classList.add('touch');$('ct').textContent='Joystick kiri  jalan\nGeser layar kanan  lihat\nLari  tahan tombol\nJongkok  ketuk (hantu kehilangan jejak)\nSenter, Pintu  ketuk'}
 function land(){if(!TOUCH)return;try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen,lk=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');p&&p.catch&&p.catch(()=>{})}catch(x){}},p=f&&f.call(e);if(p&&p.then)p.then(lk).catch(()=>{});else lk()}catch(x){}}
 const jb=$('js'),jk=jb.querySelector('i'),jz=$('jz'),lz=$('lz'),JR=52,SENS=.0042;let jid=null,lid=null,lx=0,ly=0,jox=0,joy=0;
@@ -302,6 +303,7 @@ const bind=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();
 bind('bR',()=>K.ShiftLeft=1);
 bind('bF',()=>{if(S=='play'){P.fl=!P.fl;nz(.05,.15,2000)}});
 bind('bE',()=>{if(S=='play')interact()});
+bind('bH',()=>{if(S=='play')hideToggle()});
 bind('bP',()=>pause());
 function interact(){if(Math.hypot(80-P.x,26-P.z)<5&&P.x>74){if(keys>=3){S='win';document.exitPointerLock&&document.exitPointerLock();tn(523,1.5,'triangle',.2,784);ov('Kau keluar','Udara luar dingin dan sunyi. Untuk sekarang.','Main lagi')}else hint('Terkunci. Butuh tiga kunci.')}}
 /* ---------- mikrofon + jongkok ---------- */
@@ -339,13 +341,17 @@ function updMic(dt){
    GS.forEach(g=>{if(g.on&&Math.hypot(g.x-P.x,g.z-P.z)<reach){if(g.hunt<=0)n++;g.wait=0;g.hunt=Math.max(g.hunt,5+k*5);g.grace=Math.min(g.grace,.3)}});
    if(n&&tm>MIC.msg){MIC.msg=tm+6;hint('Suaramu terdengar!')}}}
  else MIC.loud=0;
+ /* bersuara terlalu lama: hantu terdekat langsung muncul dan menerkam */
+ if(S=='play'&&MIC.loud){NT+=dt;if(NT>.4&&!NW){NW=1;tn(70,.9,'sawtooth',.25,150);hint('Suaramu memanggil sesuatu...')}
+  if(NT>1){NT=0;NW=0;let b=null,bd=1e9;GS.forEach(o=>{if(o.on){const q=Math.hypot(o.x-P.x,o.z-P.z);if(q<bd){bd=q;b=o}}});if(b){if(HID)hideToggle(1);caught(b)}}}
+ else{NT=Math.max(0,NT-dt*.7);if(NT<.2)NW=0}
  micUI()}
 function rndCell(){for(let i=0;i<80;i++){const x=1+Math.floor(R()*(W-2)),z=1+Math.floor(R()*(H-2));if(G[z]&&G[z][x]===0)return[cc(x),cc(z)]}return[P.x,P.z]}
 $('mbtn').onclick=()=>{ia();if(MIC.st=='denied')MIC.st='idle';initMic()};
 bind('bC',()=>{TCR=!TCR;$('bC').style.borderColor=TCR?'var(--blood)':''});
 /* ---------- pemain ---------- */
 function updP(dt){updMic(dt);CRV+=(((K.KeyC||K.ControlLeft||K.ControlRight||TCR)?1:0)-CRV)*Math.min(1,dt*9);if(MD.surv){svT+=dt;if(svT>=MD.surv){S='win';document.exitPointerLock&&document.exitPointerLock();tn(523,1.5,'triangle',.2,784);ov('Kau selamat','Fajar datang. Mereka menghilang bersama gelap.','Main lagi');return}}
- const cl=v=>Math.max(-1,Math.min(1,v)),fw=cl((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+J.y),rt=cl((K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+J.x),mv=fw||rt;
+ const cl=v=>Math.max(-1,Math.min(1,v)),fw=HID?0:cl((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+J.y),rt=HID?0:cl((K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+J.x),mv=fw||rt;
  const run=(K.ShiftLeft||K.ShiftRight)&&mv&&!exh&&sta>0&&CRV<.3;
  if(run){sta=Math.max(0,sta-CH.sd*dt);rest=.9;if(sta<=0)exh=true}else{rest-=dt;if(rest<=0)sta=Math.min(100,sta+16*dt);if(exh&&sta>30)exh=false}
  const spd=(run?CH.r:CH.w)*(1-.5*CRV);
@@ -508,7 +514,7 @@ function tick(dt){
  {const q=Math.min(1,dt*30);CS.x+=((R()-.5)*sh-CS.x)*q;CS.y+=((R()-.5)*sh-CS.y)*q;CS.z+=((R()-.5)*sh*.6-CS.z)*q;cam.rotation.set(Math.max(-1.45,Math.min(1.45,P.pitch+CS.x)),P.yaw+CS.y,CS.z)}
  rl.intensity=f*f*4*(.8+.2*R());
  sc.fog.color.setRGB(.004+f*.05,.008*(1-f),.012*(1-f));sc.fog.density=.032+f*.02;
- u.red.value=Math.min(1,f*.55+(dy?.3:0));u.vig.value=.15+f*.5+(dy?Math.min(1,dyT/1.5)*.8:0);
+ u.red.value=Math.min(1,f*.55+(dy?.3:0));u.vig.value=.15+f*.5+(HID?.7:0)+(dy?Math.min(1,dyT/1.5)*.8:0);
  hb-=dt;if(hb<=0&&pl){beat(.3+f*.6);hb=1.15-f*.7}
  GS.forEach(g=>{if(!g.on)return;const m=g.mesh,dc=dy&&g===E;m.position.set(g.x,0,g.z);m.rotation.y=g.ang;
   if(dc)m.rotation.z=(R()-.5)*.3;else if(!g.seen)m.rotation.z=g.run?Math.sin(tm*16+g.idx)*.07:Math.sin(tm*2+g.idx)*.03;
@@ -627,7 +633,7 @@ function mkAv(){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({colo
 function rmPeer(id){const p=MP.peers[id];if(p&&p.mesh)sc.remove(p.mesh);delete MP.peers[id];chkLose()}
 function endAll(t,s){jreset();S='win';MP.endShown=true;document.exitPointerLock&&document.exitPointerLock();$('jf').style.display='none';$('fl').style.opacity=0;xpn.style.display='none';ov(t,s,'Keluar')}
 function onInit(m){mi=m.mi;di=m.di;gi=m.gi;MP.cl=true;MP.run=true;MP.hd=false;MP.lose=false;R0();
- for(let z=0;z<H;z++)for(let x=0;x<W;x++)G[z][x]=m.G[z][x];rooms.length=0;m.rooms.forEach(r=>rooms.push(r));mkWalls();mkNeon();setItems(m.items);
+ for(let z=0;z<H;z++)for(let x=0;x<W;x++)G[z][x]=m.G[z][x];rooms.length=0;m.rooms.forEach(r=>rooms.push(r));mkWalls();mkNeon();mkHide();setItems(m.items);
  GS.forEach(g=>{g.on=false;g.mesh.visible=false});nA=0;CF=1;INV={};AMMO=3;invUI();P.x=6+Math.max(0,m.ids.indexOf(MP.id))*.8;xpn.style.display='none';lock();land()}
 function onMsg(m){switch(m.t){
  case 'hi':MP.id=m.id;break;
@@ -672,7 +678,7 @@ $('mpx').onclick=()=>{if(MP.room){snd({t:'leave'});MP.room=null;MP.host=false;MP
 $('mpg').onclick=()=>{if(!GS.length)return;ia();initMic();MP.run=true;MP.cl=false;snd({t:'start'});xpn.style.display='none';reset();lock();land()};
 /* menu: tombol Multiplayer + Panduan */
 const gd=document.createElement('div');gd.style.cssText='position:fixed;inset:0;z-index:30;display:none;background:rgba(3,5,7,.96);padding:20px;overflow-y:auto;font-size:13px;line-height:1.6;text-align:left';
-gd.innerHTML='<div style="max-width:60ch;margin:auto"><h2 style="font-weight:400;letter-spacing:.1em">Panduan</h2><p><b>Bertahan hidup</b></p><ul><li>Hantu lemah di penglihatan, tajam di pendengaran: lari, bersuara keras, dan mic terdengar.</li><li>Jongkok (C) menghilangkan suara langkah. Lakukan saat hantu dekat.</li><li>Senter yang menyorot hantu dari dekat menarik perhatiannya. Baterai terbatas.</li><li>Bius (Q): 3 peluru, hantu pingsan 5 detik. Hanya saat darurat.</li><li>Multiplayer: jika host keluar atau putus, permainan berakhir untuk semua.</li></ul><p><b>Rumah Sakit</b>: Kartu Oranye, lalu Merah, membuka akses ke kartu rute.</p><ul><li>Rute Lift: Kartu Kuning, Linggis, Obeng, Gulungan Kabel, Sekring.</li><li>Rute Kode: Kartu Biru, Linggis, 5 Kertas Kode.</li></ul><p><b>Hutan</b>: perbaiki mobil dengan Ban, Bensin, Aki, Mesin, Kunci Mobil. Detektor menunjukkan jarak barang. Pemotong dibutuhkan untuk Kunci Mobil.</p><p><b>Kerja tim</b></p><ul><li>Bagi area: satu cek bawah, satu cek atas.</li><li>Taruh temuan di satu titik aman.</li><li>Satu orang memancing dengan suara, yang lain mengambil barang.</li><li>Level sulit: Mimpi Buruk atau Kerumunan, pakai jongkok dan bius.</li></ul><p style="text-align:center"><button class="op" id="gdx">Tutup</button></p></div>';
+gd.innerHTML='<div style="max-width:60ch;margin:auto"><h2 style="font-weight:400;letter-spacing:.1em">Panduan</h2><p><b>Bertahan hidup</b></p><ul><li>Hantu lemah di penglihatan, tajam di pendengaran: lari, bersuara keras, dan mic terdengar.</li><li>Ngumpet (H atau tombol Ngumpet) di loker dekat dinding: hantu tidak mengejarmu selama kamu diam. Bersuara tetap membuatnya menerkam.</li><li>Bersuara keras beberapa detik: hantu terdekat langsung menerkam.</li><li>Jongkok (C) menghilangkan suara langkah. Lakukan saat hantu dekat.</li><li>Senter yang menyorot hantu dari dekat menarik perhatiannya. Baterai terbatas.</li><li>Bius (Q): 3 peluru, hantu pingsan 5 detik. Hanya saat darurat.</li><li>Multiplayer: jika host keluar atau putus, permainan berakhir untuk semua.</li></ul><p><b>Rumah Sakit</b>: Kartu Oranye, lalu Merah, membuka akses ke kartu rute.</p><ul><li>Rute Lift: Kartu Kuning, Linggis, Obeng, Gulungan Kabel, Sekring.</li><li>Rute Kode: Kartu Biru, Linggis, 5 Kertas Kode.</li></ul><p><b>Hutan</b>: perbaiki mobil dengan Ban, Bensin, Aki, Mesin, Kunci Mobil. Detektor menunjukkan jarak barang. Pemotong dibutuhkan untuk Kunci Mobil.</p><p><b>Kerja tim</b></p><ul><li>Bagi area: satu cek bawah, satu cek atas.</li><li>Taruh temuan di satu titik aman.</li><li>Satu orang memancing dengan suara, yang lain mengambil barang.</li><li>Level sulit: Mimpi Buruk atau Kerumunan, pakai jongkok dan bius.</li></ul><p style="text-align:center"><button class="op" id="gdx">Tutup</button></p></div>';
 document.body.appendChild(gd);$('gdx').onclick=()=>gd.style.display='none';
 {const r=document.createElement('div');r.id='mmn';$('sw').appendChild(r);[['Multiplayer',openMP],['Panduan',()=>gd.style.display='block']].forEach(([t,f])=>{const b=document.createElement('button');b.className='op';b.textContent=t;b.onclick=f;r.appendChild(b)})}
 
@@ -683,4 +689,30 @@ if(LOWQ)nl.forEach(l=>sc.remove(l));
  if(LOWQ&&!sh&&GS.length){sh=1;GS.forEach(g=>g.mesh.traverse(o=>{o.castShadow=false}))}
  T1(dt);
  GS.forEach(g=>{if(!g.on)return;const m=g.mesh,far=Math.hypot(g.x-P.x,g.z-P.z)>48;if(far)m.visible=false;else if(S=='play'&&!m.visible)m.visible=true})}}
+
+/* ---------- tempat ngumpet (loker) + hantu berkeliaran saat kau bersembunyi ---------- */
+const LK=[],lkg=new THREE.Group();sc.add(lkg);
+const lkM=new THREE.MeshStandardMaterial({color:0x34444c,roughness:.65,metalness:.45}),lkD=new THREE.MeshStandardMaterial({color:0x10171a,roughness:.9});
+function mkHide(){while(lkg.children.length)lkg.remove(lkg.children[0]);LK.length=0;
+ for(let z=1;z<H-1;z++)for(let x=1;x<W-1;x++){if(G[z][x]!==0||LK.length>=8||(x*7+z*13)%7)continue;if(Math.hypot(x-1,z-1)<2.5)continue;
+  const nb=[[1,0],[-1,0],[0,1],[0,-1]].find(([a,b])=>G[z+b][x+a]===1);if(!nb)continue;
+  const cx=cc(x),cz=cc(z);if(LK.some(l=>Math.hypot(l.x-cx,l.z-cz)<7))continue;
+  const px=cx+nb[0]*1.45,pz=cz+nb[1]*1.45,m=new THREE.Mesh(new THREE.BoxGeometry(1,2.1,1),lkM);m.position.set(px,1.05,pz);m.castShadow=m.receiveShadow=true;
+  const d=new THREE.Mesh(new THREE.BoxGeometry(nb[0]?.04:.8,1.8,nb[1]?.04:.8),lkD);d.position.set(px-nb[0]*.5,1.1,pz-nb[1]*.5);lkg.add(m,d);
+  LK.push({x:cx,z:cz,px,pz,nx:-nb[0],nz:-nb[1]})}}
+mkHide();HKR=true;
+function hideToggle(quiet){const b=$('bH');
+ if(HID){const l=HID;HID=null;P.x=l.x;P.z=l.z;P.fl=l.fl;b&&b.classList.remove('on');if(!quiet)hint('Kau keluar dari tempat ngumpet.');return}
+ let n=null,nd=3.4;LK.forEach(l=>{const q=Math.hypot(l.x-P.x,l.z-P.z);if(q<nd){nd=q;n=l}});
+ if(!n){hint('Tidak ada tempat ngumpet di dekat sini. Cari loker di dinding.');return}
+ let near=false;GS.forEach(g=>{if(g.on&&Math.hypot(g.x-P.x,g.z-P.z)<3&&los(g.x,g.z,P.x,P.z))near=true});
+ if(near){hint('Hantu terlalu dekat untuk ngumpet!');return}
+ n.fl=P.fl;HID=n;P.fl=false;P.x=n.px;P.z=n.pz;P.yaw=Math.atan2(-n.nx,-n.nz);P.pitch=0;J.x=J.y=0;nz(.2,.2,600);b&&b.classList.add('on');hint('Kau bersembunyi. Diam, jangan bersuara.')}
+{const U2=upG;upG=function(g,dt){
+ if(HID&&S=='play'&&!MIC.loud&&g.on){g.hunt=0;g.seen=false;g.run=false;
+  if(g.wait>0){g.wait-=dt;return}
+  g.v+=(2.2-g.v)*Math.min(1,dt*6);
+  if(!g.pt||Math.hypot(g.pt[0]-g.x,g.pt[1]-g.z)<.9||(g.pw=(g.pw||0)-dt)<=0){g.pt=rndCell();g.pw=10}
+  go(g,g.pt[0],g.pt[1],g.v,dt,false);return}
+ U2(g,dt)}}
 </script></body></html>

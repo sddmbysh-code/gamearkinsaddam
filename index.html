@@ -38,13 +38,14 @@ body.touch .bar{left:auto;right:16px}
 body.touch #bb{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 16px)}
 body.touch #sb{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 28px)}
 body.touch #mb{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 40px)}body.touch #ml{left:auto;right:144px;top:calc(env(safe-area-inset-top,0px) + 34px);bottom:auto}
-#js{position:absolute;left:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);width:124px;height:124px;border-radius:50%;border:1px solid var(--dim);background:rgba(10,16,20,.35);pointer-events:auto;touch-action:none}
+#jz,#lz{position:absolute;top:0;bottom:0;pointer-events:auto;touch-action:none}#jz{left:0;width:42%}#lz{left:42%;right:0}
+#js{position:absolute;left:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);width:124px;height:124px;border-radius:50%;border:1px solid var(--dim);background:rgba(10,16,20,.3);pointer-events:none;opacity:.45;transition:opacity .15s}#js.act{opacity:1}
 #js i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(159,178,187,.3);border:1px solid var(--ink);pointer-events:none}
 #js b{position:absolute;font-weight:400;font-size:11px;color:var(--dim);pointer-events:none}
 #js .a1{top:6px;left:50%;transform:translateX(-50%)}#js .a2{bottom:6px;left:50%;transform:translateX(-50%)}
 #js .a3{left:8px;top:50%;transform:translateY(-50%)}#js .a4{right:8px;top:50%;transform:translateY(-50%)}
 #bt{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;flex-direction:column;gap:10px}
-.tb{pointer-events:auto;touch-action:none;font:inherit;font-size:12px;color:var(--ink);width:58px;height:58px;border-radius:50%;background:rgba(10,16,20,.4);border:1px solid var(--dim)}
+.tb{z-index:2;pointer-events:auto;touch-action:none;font:inherit;font-size:12px;color:var(--ink);width:58px;height:58px;border-radius:50%;background:rgba(10,16,20,.4);border:1px solid var(--dim)}
 .tb:active{border-color:var(--blood);color:#d9b4b4}
 #bP{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:auto;height:auto;border-radius:0;padding:6px 14px}
 #jf{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:#000;pointer-events:none;overflow:hidden}
@@ -52,10 +53,15 @@ body.touch #mb{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 40px)}body.to
 #fl{position:fixed;inset:0;z-index:6;opacity:0;pointer-events:none;background:#fff}
 #rot{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#05080a;color:var(--ink);text-align:center;padding:24px;font-size:18px;letter-spacing:.08em;line-height:1.6}
 @media (orientation:portrait){body.touch #rot{display:flex}}
+#ss,#ct,#mr,#sd{display:none!important}
+#ov{gap:14px}#sel{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;text-align:left}
+#sel label{color:var(--dim);font-size:13px}
+#sel select{font:inherit;font-size:14px;color:var(--ink);background:#0a1014;border:1px solid #2a363c;padding:6px 10px;min-width:150px}
+#sw{gap:14px}#mmn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 @media (max-height:520px){#ov{gap:6px;padding:8px;justify-content:flex-start;overflow-y:auto;touch-action:pan-y}#tt{font-size:30px}#ss,#ct{display:none}#go{padding:8px 28px;font-size:16px;flex:none}.op{padding:5px 10px;font-size:13px}}
 </style></head><body>
 <canvas id="c"></canvas><div id="jf"><canvas id="jfc" width="768" height="768"></canvas></div><div id="fl"></div><div id="rot">Putar ponsel ke mode lanskap</div>
-<div id="hud"><div id="kc">Kunci 0/3</div><div class="bar" id="bb"><i></i></div><div class="bar" id="sb"><i></i></div><div class="bar" id="mb"><i></i><u></u></div><div id="ml"></div><div id="hi"></div><div id="tc"><div id="js"><b class="a1">▲</b><b class="a2">▼</b><b class="a3">◀</b><b class="a4">▶</b><i></i></div><div id="bt"><button class="tb" id="bE">Pintu</button><button class="tb" id="bF">Senter</button><button class="tb" id="bR">Lari</button><button class="tb" id="bC">Jongkok</button></div><button class="tb" id="bP">Jeda</button></div></div>
+<div id="hud"><div id="kc">Kunci 0/3</div><div class="bar" id="bb"><i></i></div><div class="bar" id="sb"><i></i></div><div class="bar" id="mb"><i></i><u></u></div><div id="ml"></div><div id="hi"></div><div id="tc"><div id="jz"></div><div id="lz"></div><div id="js"><b class="a1">▲</b><b class="a2">▼</b><b class="a3">◀</b><b class="a4">▶</b><i></i></div><div id="bt"><button class="tb" id="bE">Pintu</button><button class="tb" id="bF">Senter</button><button class="tb" id="bR">Lari</button><button class="tb" id="bC">Jongkok</button></div><button class="tb" id="bP">Jeda</button></div></div>
 <div id="ov"><h1 id="tt">02.00</h1><p id="ss">Lantai tiga, sayap timur. Tiga kunci menahan pintu keluar. Mereka diam selama kau menatap. Jangan berpaling.</p><button id="go" disabled>Memuat</button><div id="sw"><div id="sel"></div><div class="sr" id="mr"><span>Mikrofon</span><button class="op" id="mbtn">Izinkan Mic</button><div id="lbar"><i></i><u></u></div><b id="lst" style="font-weight:400"></b></div><div id="sd"></div></div><pre id="ct">WASD   jalan
 Shift  lari
 F      senter
@@ -109,9 +115,10 @@ const LAYOUT=[
    const[a,b]=nb[Math.floor(R()*nb.length)],X=x+a,Z=z+b;vis[k(X,Z)]=1;carve(x+a/2,z+b/2,x+a/2,z+b/2);carve(X,Z,X,Z);st.push([X,Z])}
   carve(19,5,19,7);const c=[];for(let z=1;z<12;z+=2)for(let x=7;x<20;x+=2)c.push([x,z]);c.sort(()=>R()-.5);c.slice(0,6).forEach(p=>rooms.push(p))},
  ()=>{carve(1,1,19,11);for(let z=3;z<=9;z+=3)for(let x=4;x<=16;x+=4)G[z][x]=1;[[3,3],[17,3],[3,9],[17,9],[10,2],[10,10]].forEach(p=>rooms.push(p))}];
-function mkSel(){const box=$('sel');box.innerHTML='';
- [['Karakter',CHARS,()=>ci,v=>ci=v],['Mode',MODES,()=>di,v=>di=v],['Map',MAPS,()=>mi,v=>mi=v],['Hantu',COUNTS,()=>gi,v=>gi=v]].forEach(([t,a,g,st])=>{const r=document.createElement('div'),l=document.createElement('span');r.className='sr';l.textContent=t;r.appendChild(l);
-  a.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.n;b.className='op'+(g()==i?' on':'');b.onclick=()=>{st(i);mkSel()};r.appendChild(b)});box.appendChild(r)});
+function mkSel(){const box=$('sel');
+ if(!box.children.length)[['Karakter',CHARS,()=>ci,v=>ci=v],['Mode',MODES,()=>di,v=>di=v],['Map',MAPS,()=>mi,v=>mi=v],['Hantu',COUNTS,()=>gi,v=>gi=v]].forEach(([t,a,g,st])=>{
+  const l=document.createElement('label'),e=document.createElement('select');l.textContent=t;
+  a.forEach((o,i)=>e.add(new Option(o.n,i)));e.value=g();e.onchange=()=>{st(+e.value);mkSel()};box.append(l,e)});
  $('sd').textContent=CHARS[ci].d+' '+MODES[di].d+' '+MAPS[mi].d+' '+COUNTS[gi].d}
 mkSel();
 const cell=v=>Math.floor(v/C),cc=v=>(v+.5)*C;
@@ -251,7 +258,7 @@ const sting=()=>{tn(233,1.4,'sawtooth',.35,70);tn(247,1.4,'sawtooth',.3,66);tn(1
 /* ---------- UI helpers ---------- */
 function ov(t,s,b){$('tt').textContent=t;$('ss').textContent=s;$('go').textContent=b;$('ov').style.display='flex';$('sw').style.display=t=='Jeda'?'none':'flex';$('hud').classList.remove('on')}
 function begin(){S='play';$('ov').style.display='none';$('hud').classList.add('on');if(A)A.resume()}
-function pause(){if(S!='play')return;S='pause';J.x=J.y=0;K.ShiftLeft=0;if(A)A.suspend();ov('Jeda','Napasmu terdengar terlalu keras.','Lanjut')}
+function pause(){if(S!='play')return;S='pause';J.x=J.y=0;jid=lid=null;jhome();K.ShiftLeft=0;if(A)A.suspend();ov('Jeda','Napasmu terdengar terlalu keras.','Lanjut')}
 function lock(){try{const r=cv.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(e){}}
 function hint(t){const h=$('hi');h.textContent=t;h.style.opacity=1;clearTimeout(ht);ht=setTimeout(()=>h.style.opacity=0,2600)}
 function reset(){CH=CHARS[ci];MD=MODES[di];GH_SPEED=MD.gs;svT=0;buildMap(mi);jreset();keys=0;bat=100;sta=100;exh=false;fear=0;shake=0;P.x=6;P.z=6;P.yaw=-Math.PI/2;P.pitch=0;P.fl=true;P.mv=0;CRV=0;TCR=false;$("bC").style.borderColor="";MIC.hold=0;MIC.loud=0;
@@ -265,23 +272,30 @@ document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElemen
 addEventListener('keydown',e=>{K[e.code]=1;if(S=='play'){if(e.code=='Escape')pause();if(e.code=='KeyF'){P.fl=!P.fl;nz(.05,.15,2000)}if(e.code=='KeyE')interact()}if(e.code.startsWith('Arrow')||e.code=='Space')e.preventDefault()});
 addEventListener('keyup',e=>K[e.code]=0);
 addEventListener('blur',()=>{for(const k in K)K[k]=0;if(!MIC.pend)pause()});
-addEventListener('mousemove',e=>{if(S!='play'||!(document.pointerLockElement||drag))return;P.yaw-=e.movementX*.0022;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-e.movementY*.0022))});
+const PMAX=1.2;function look(dx,dy){P.yaw-=dx;P.pitch=Math.max(-PMAX,Math.min(PMAX,P.pitch-dy))}
+addEventListener('mousemove',e=>{if(S!='play'||!(document.pointerLockElement||drag))return;const x=e.movementX||0,y=e.movementY||0;if(Math.abs(x)>250||Math.abs(y)>250)return;look(x*.0022,y*.0022)});
 cv.addEventListener('mousedown',()=>{drag=true;if(S=='play'&&!document.pointerLockElement)lock()});addEventListener('mouseup',()=>drag=false);
 /* ---------- kontrol sentuh: arah sama dengan mouse/keyboard ---------- */
 const TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window,J={x:0,y:0};
 if(TOUCH){document.body.classList.add('touch');$('ct').textContent='Joystick kiri  jalan\nGeser layar kanan  lihat\nLari  tahan tombol\nJongkok  ketuk (hantu kehilangan jejak)\nSenter, Pintu  ketuk'}
 function land(){if(!TOUCH)return;try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen,lk=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');p&&p.catch&&p.catch(()=>{})}catch(x){}},p=f&&f.call(e);if(p&&p.then)p.then(lk).catch(()=>{});else lk()}catch(x){}}
 const pm=matchMedia('(orientation:portrait)'),pc=()=>{if(TOUCH&&pm.matches&&S=='play')pause()};pm.addEventListener?pm.addEventListener('change',pc):pm.addListener(pc);
-const jb=$('js'),jk=jb.querySelector('i');let jid=null,lid=null,lx=0,ly=0;
-function jset(e){const r=jb.getBoundingClientRect(),rr=r.width/2-8;let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const l=Math.hypot(dx,dy);if(l>rr){dx*=rr/l;dy*=rr/l}
- J.x=dx/rr;J.y=-dy/rr;if(Math.hypot(J.x,J.y)<.12)J.x=J.y=0;jk.style.transform='translate('+dx+'px,'+dy+'px)'}
-jb.addEventListener('pointerdown',e=>{jid=e.pointerId;jb.setPointerCapture(jid);jset(e);e.preventDefault()});
-jb.addEventListener('pointermove',e=>{if(e.pointerId===jid)jset(e)});
-const jend=e=>{if(e.pointerId===jid){jid=null;J.x=J.y=0;jk.style.transform=''}};
-jb.addEventListener('pointerup',jend);jb.addEventListener('pointercancel',jend);
-cv.addEventListener('pointerdown',e=>{if(e.pointerType!='touch'||S!='play'||lid!==null)return;lid=e.pointerId;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(lid);e.preventDefault()});
-cv.addEventListener('pointermove',e=>{if(e.pointerId!==lid)return;P.yaw-=(e.clientX-lx)*.005;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY});
-const lend=e=>{if(e.pointerId===lid)lid=null};cv.addEventListener('pointerup',lend);cv.addEventListener('pointercancel',lend);
+const jb=$('js'),jk=jb.querySelector('i'),jz=$('jz'),lz=$('lz'),JR=52,SENS=.0042;let jid=null,lid=null,lx=0,ly=0,jox=0,joy=0;
+/* joystick melayang: muncul di titik sentuh pertama di sisi kiri, zona mati dihitung ulang agar halus */
+function jset(e){let dx=e.clientX-jox,dy=e.clientY-joy;const l=Math.hypot(dx,dy);if(l>JR){dx*=JR/l;dy*=JR/l}
+ const m=Math.min(1,Math.hypot(dx,dy)/JR),k=m<.15?0:(m-.15)/.85,a=Math.atan2(dy,dx);
+ J.x=Math.cos(a)*k;J.y=-Math.sin(a)*k;jk.style.transform='translate('+dx+'px,'+dy+'px)'}
+function jshow(x,y){jox=x;joy=y;jb.style.left=(x-62)+'px';jb.style.top=(y-62)+'px';jb.style.bottom='auto';jb.classList.add('act')}
+function jhome(){jb.style.left=jb.style.top=jb.style.bottom='';jb.classList.remove('act');jk.style.transform=''}
+jz.addEventListener('pointerdown',e=>{if(jid!==null||S!='play')return;jid=e.pointerId;jz.setPointerCapture(jid);jshow(e.clientX,e.clientY);jset(e);e.preventDefault()});
+jz.addEventListener('pointermove',e=>{if(e.pointerId===jid){jset(e);e.preventDefault()}});
+const jend=e=>{if(e.pointerId===jid){jid=null;J.x=J.y=0;jhome()}};
+jz.addEventListener('pointerup',jend);jz.addEventListener('pointercancel',jend);jz.addEventListener('lostpointercapture',jend);
+/* kamera sentuh: geser di sisi kanan, sudut dibatasi, lonjakan diabaikan */
+lz.addEventListener('pointerdown',e=>{if(lid!==null||S!='play')return;lid=e.pointerId;lx=e.clientX;ly=e.clientY;lz.setPointerCapture(lid);e.preventDefault()});
+lz.addEventListener('pointermove',e=>{if(e.pointerId!==lid||S!='play')return;e.preventDefault();
+ const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];(evs.length?evs:[e]).forEach(v=>{const dx=v.clientX-lx,dy=v.clientY-ly;lx=v.clientX;ly=v.clientY;if(Math.abs(dx)>150||Math.abs(dy)>150)return;look(dx*SENS,dy*SENS)})});
+const lend=e=>{if(e.pointerId===lid)lid=null};lz.addEventListener('pointerup',lend);lz.addEventListener('pointercancel',lend);lz.addEventListener('lostpointercapture',lend);
 const bind=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});
 ['pointerup','pointercancel'].forEach(v=>$('bR').addEventListener(v,()=>K.ShiftLeft=0));
 bind('bR',()=>K.ShiftLeft=1);
@@ -479,6 +493,7 @@ function flick(){nm.forEach((n,i)=>{if(tm>n.nx){n.v=R()<[0,.3,.6][i]?R()*.3:1;n.
  n.mat.color.setRGB(.86*n.v+.03,.96*n.v+.03,n.v+.03);rm[i].opacity=.2*n.v});
  const ns=neon.filter(n=>n.t>=0).map(n=>[(n.x-P.x)**2+(n.z-P.z)**2,n]).sort((a,b)=>a[0]-b[0]);
  nl.forEach((l,i)=>{const n=ns[i][1];l.position.set(n.x,2.8,n.z);l.intensity=1.6*nm[n.t].v})}
+const CS={x:0,y:0,z:0};
 function tick(dt){
  tm+=dt;u.t.value=tm;flick();if(S!='play'&&MIC.on)updMic(dt);
  const pl=S=='play',dy=S=='dying';
@@ -489,7 +504,7 @@ function tick(dt){
  const f=fear,sh=shake+f*.006;
  cam.position.set(P.x,1.65-.7*CRV+Math.sin(P.bob)*.045*P.mv,P.z);
  const fv=dy?72+34*Math.max(0,1-dyT/.5)+(dyT>.5?6*Math.sin(dyT*9):0):72;if(Math.abs(cam.fov-fv)>.05){cam.fov=fv;cam.updateProjectionMatrix()}
- cam.rotation.set(P.pitch+(R()-.5)*sh,P.yaw+(R()-.5)*sh,(R()-.5)*sh*.6);
+ {const q=Math.min(1,dt*30);CS.x+=((R()-.5)*sh-CS.x)*q;CS.y+=((R()-.5)*sh-CS.y)*q;CS.z+=((R()-.5)*sh*.6-CS.z)*q;cam.rotation.set(Math.max(-1.45,Math.min(1.45,P.pitch+CS.x)),P.yaw+CS.y,CS.z)}
  rl.intensity=f*f*4*(.8+.2*R());
  sc.fog.color.setRGB(.004+f*.05,.008*(1-f),.012*(1-f));sc.fog.density=.032+f*.02;
  u.red.value=Math.min(1,f*.55+(dy?.3:0));u.vig.value=.15+f*.5+(dy?Math.min(1,dyT/1.5)*.8:0);
@@ -639,11 +654,11 @@ const cin=document.createElement('input');cin.maxLength=4;cin.placeholder='KODE'
 function rend(){const L=$('mpl'),mc=$('mpc'),mg2=$('mpg');L.innerHTML='';
  const row=(t,f,dis)=>{const b=document.createElement('button');b.className='op';b.textContent=t;b.disabled=!!dis;if(f)b.onclick=f;L.appendChild(b)};
  if(!MP.ws||MP.ws.readyState!=1){$('mps').textContent='Menghubungkan ke server...';mc.style.display=mg2.style.display='none';return}
- if(!MP.room){$('mps').textContent='Atur karakter, mode, map dan hantu di menu utama dulu. Masukkan kode teman, pilih room di bawah, atau buat sendiri.';mc.style.display='';mg2.style.display='none';
-  L.appendChild(cin);row('Gabung dengan kode',()=>{const c=cin.value.trim().toUpperCase();if(c){ia();initMic();snd({t:'join',code:c})}});
-  if(!MP.rooms.length)row('Belum ada room terbuka',null,1);MP.rooms.forEach(r=>row(r.name+' ['+r.code+'] · '+r.n+'/4'+(r.started?' · berjalan':''),()=>{ia();initMic();snd({t:'join',room:r.id})},r.started))}
+ if(!MP.room){$('mps').textContent='Buat room, atau gabung dengan kode.';mc.style.display='';mg2.style.display='none';
+  L.appendChild(cin);row('Gabung',()=>{const c=cin.value.trim().toUpperCase();if(c){ia();initMic();snd({t:'join',code:c})}});
+  if(!MP.rooms.length)row('Belum ada room',null,1);MP.rooms.forEach(r=>row(r.name+' ['+r.code+'] · '+r.n+'/4'+(r.started?' · berjalan':''),()=>{ia();initMic();snd({t:'join',room:r.id})},r.started))}
  else{mc.style.display='none';mg2.style.display=MP.host?'':'none';
-  $('mps').textContent='Kode room: '+MP.code+' (bagikan ke teman). '+(MP.host?'Kamu host: '+CHARS[ci].n+' · '+MODES[di].n+' · '+MAPS[mi].n+' · Hantu '+COUNTS[gi].n+'. Jika host keluar, permainan berakhir untuk semua.':'Menunggu host menekan Mulai...');
+  $('mps').textContent='Kode room: '+MP.code+(MP.host?' · bagikan ke teman, lalu tekan Mulai.':' · menunggu host menekan Mulai...');
   MP.pl.forEach(p=>row(p.name+(p.host?' (host)':'')+(p.id==MP.id?' (kamu)':''),null,1))}}
 function openMP(){ia();xpn.style.display='flex';
  if(location.protocol=='file:'){$('mps').textContent='Buka game lewat server (node server.js), bukan dari file.';return}
@@ -658,7 +673,7 @@ $('mpg').onclick=()=>{if(!GS.length)return;ia();initMic();MP.run=true;MP.cl=fals
 const gd=document.createElement('div');gd.style.cssText='position:fixed;inset:0;z-index:30;display:none;background:rgba(3,5,7,.96);padding:20px;overflow-y:auto;font-size:13px;line-height:1.6;text-align:left';
 gd.innerHTML='<div style="max-width:60ch;margin:auto"><h2 style="font-weight:400;letter-spacing:.1em">Panduan</h2><p><b>Bertahan hidup</b></p><ul><li>Hantu lemah di penglihatan, tajam di pendengaran: lari, bersuara keras, dan mic terdengar.</li><li>Jongkok (C) menghilangkan suara langkah. Lakukan saat hantu dekat.</li><li>Senter yang menyorot hantu dari dekat menarik perhatiannya. Baterai terbatas.</li><li>Bius (Q): 3 peluru, hantu pingsan 5 detik. Hanya saat darurat.</li><li>Multiplayer: jika host keluar atau putus, permainan berakhir untuk semua.</li></ul><p><b>Rumah Sakit</b>: Kartu Oranye, lalu Merah, membuka akses ke kartu rute.</p><ul><li>Rute Lift: Kartu Kuning, Linggis, Obeng, Gulungan Kabel, Sekring.</li><li>Rute Kode: Kartu Biru, Linggis, 5 Kertas Kode.</li></ul><p><b>Hutan</b>: perbaiki mobil dengan Ban, Bensin, Aki, Mesin, Kunci Mobil. Detektor menunjukkan jarak barang. Pemotong dibutuhkan untuk Kunci Mobil.</p><p><b>Kerja tim</b></p><ul><li>Bagi area: satu cek bawah, satu cek atas.</li><li>Taruh temuan di satu titik aman.</li><li>Satu orang memancing dengan suara, yang lain mengambil barang.</li><li>Level sulit: Mimpi Buruk atau Kerumunan, pakai jongkok dan bius.</li></ul><p style="text-align:center"><button class="op" id="gdx">Tutup</button></p></div>';
 document.body.appendChild(gd);$('gdx').onclick=()=>gd.style.display='none';
-[['Multiplayer',openMP],['Panduan',()=>gd.style.display='block']].forEach(([t,f])=>{const b=document.createElement('button');b.className='op';b.textContent=t;b.onclick=f;$('sw').appendChild(b)});
+{const r=document.createElement('div');r.id='mmn';$('sw').appendChild(r);[['Multiplayer',openMP],['Panduan',()=>gd.style.display='block']].forEach(([t,f])=>{const b=document.createElement('button');b.className='op';b.textContent=t;b.onclick=f;r.appendChild(b)})}
 
 /* ---------- performa: resolusi adaptif, tanpa bayangan hantu, culling jauh ---------- */
 if(LOWQ)nl.forEach(l=>sc.remove(l));

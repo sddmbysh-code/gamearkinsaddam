@@ -49,12 +49,12 @@ body.touch #mb{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 40px)}body.to
 #bR{right:0;bottom:0;width:62px;height:62px}#bE{right:72px;bottom:6px}#bF{right:8px;bottom:72px}#bC{right:70px;bottom:68px;width:50px;height:50px;font-size:10px}#bQ{right:126px;bottom:44px;width:46px;height:46px}
 .tb{z-index:2;pointer-events:auto;touch-action:none;font:inherit;font-size:11px;color:var(--ink);width:50px;height:50px;padding:0;border-radius:50%;background:rgba(10,16,20,.4);border:1px solid var(--dim)}
 .tb:active{border-color:var(--blood);color:#d9b4b4}
+body.touch #bP{left:16px;top:calc(env(safe-area-inset-top,0px) + 40px);transform:none}
 #bP{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:auto;height:auto;border-radius:0;padding:6px 14px}
 #jf{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:#000;pointer-events:none;overflow:hidden}
 #jfc{position:static;inset:auto;width:min(125vw,125vh);height:min(125vw,125vh);image-rendering:auto;filter:contrast(1.5) saturate(.8) brightness(1.1)}
 #fl{position:fixed;inset:0;z-index:6;opacity:0;pointer-events:none;background:#fff}
 #rot{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#05080a;color:var(--ink);text-align:center;padding:24px;font-size:18px;letter-spacing:.08em;line-height:1.6}
-@media (orientation:portrait){body.touch #rot{display:flex}}
 #ss,#ct,#mr,#sd{display:none!important}
 #ov{gap:14px}#sel{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;text-align:left}
 #sel label{color:var(--dim);font-size:13px}
@@ -273,7 +273,7 @@ $('go').onclick=()=>{ia();initMic();if(S=='pause')begin();else reset();lock();la
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement)hadLock=true;else if(hadLock&&S=='play'&&!MIC.pend)pause()});
 addEventListener('keydown',e=>{K[e.code]=1;if(S=='play'){if(e.code=='Escape')pause();if(e.code=='KeyF'){P.fl=!P.fl;nz(.05,.15,2000)}if(e.code=='KeyE')interact()}if(e.code.startsWith('Arrow')||e.code=='Space')e.preventDefault()});
 addEventListener('keyup',e=>K[e.code]=0);
-addEventListener('blur',()=>{for(const k in K)K[k]=0;if(!MIC.pend)pause()});
+addEventListener('blur',()=>{for(const k in K)K[k]=0;if(!MIC.pend&&!TOUCH)pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&!MIC.pend)pause()});
 const PMAX=1.2;function look(dx,dy){P.yaw-=dx;P.pitch=Math.max(-PMAX,Math.min(PMAX,P.pitch-dy))}
 addEventListener('mousemove',e=>{if(S!='play'||!(document.pointerLockElement||drag))return;const x=e.movementX||0,y=e.movementY||0;if(Math.abs(x)>250||Math.abs(y)>250)return;look(x*.0022,y*.0022)});
 cv.addEventListener('mousedown',()=>{drag=true;if(S=='play'&&!document.pointerLockElement)lock(1)});addEventListener('mouseup',()=>drag=false);
@@ -281,7 +281,6 @@ cv.addEventListener('mousedown',()=>{drag=true;if(S=='play'&&!document.pointerLo
 const TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window,J={x:0,y:0};
 if(TOUCH){document.body.classList.add('touch');$('ct').textContent='Joystick kiri  jalan\nGeser layar kanan  lihat\nLari  tahan tombol\nJongkok  ketuk (hantu kehilangan jejak)\nSenter, Pintu  ketuk'}
 function land(){if(!TOUCH)return;try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen,lk=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');p&&p.catch&&p.catch(()=>{})}catch(x){}},p=f&&f.call(e);if(p&&p.then)p.then(lk).catch(()=>{});else lk()}catch(x){}}
-const pm=matchMedia('(orientation:portrait)'),pc=()=>{if(TOUCH&&pm.matches&&S=='play')pause()};pm.addEventListener?pm.addEventListener('change',pc):pm.addListener(pc);
 const jb=$('js'),jk=jb.querySelector('i'),jz=$('jz'),lz=$('lz'),JR=52,SENS=.0042;let jid=null,lid=null,lx=0,ly=0,jox=0,joy=0;
 /* joystick melayang: muncul di titik sentuh pertama di sisi kiri, zona mati dihitung ulang agar halus */
 function jset(e){let dx=e.clientX-jox,dy=e.clientY-joy;const l=Math.hypot(dx,dy);if(l>JR){dx*=JR/l;dy*=JR/l}

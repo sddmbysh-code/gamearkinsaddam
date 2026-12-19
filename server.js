@@ -6,7 +6,7 @@ try{html=fs.readFileSync(path.join(__dirname,'index.html'));gz=zlib.gzipSync(htm
 const srv=http.createServer((q,r)=>{if(!html){r.writeHead(500);return r.end('index.html tidak ditemukan')}
  if(q.headers['if-none-match']===etag){r.writeHead(304);return r.end()}
  const z=/\bgzip\b/.test(q.headers['accept-encoding']||'');
- r.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache',ETag:etag,Vary:'Accept-Encoding',...(z?{'Content-Encoding':'gzip'}:{})});
+ r.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=3600',ETag:etag,Vary:'Accept-Encoding',...(z?{'Content-Encoding':'gzip'}:{})});
  r.end(z?gz:html)});
 const wss=new WebSocketServer({server:srv,maxPayload:65536,perMessageDeflate:false});
 const rooms=new Map(),codes=new Map();let nid=1,nroom=1;

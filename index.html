@@ -262,7 +262,7 @@ const sting=()=>{tn(233,1.4,'sawtooth',.35,70);tn(247,1.4,'sawtooth',.3,66);tn(1
 function ov(t,s,b){$('tt').textContent=t;$('ss').textContent=s;$('go').textContent=b;$('ov').style.display='flex';$('sw').style.display=t=='Jeda'?'none':'flex';$('hud').classList.remove('on')}
 function begin(){S='play';$('ov').style.display='none';$('hud').classList.add('on');if(A)A.resume()}
 function pause(){if(S!='play')return;S='pause';J.x=J.y=0;jid=lid=null;jhome();K.ShiftLeft=0;if(A)A.suspend();ov('Jeda','Napasmu terdengar terlalu keras.','Lanjut')}
-function lock(f){if(!f&&!TOUCH)return;try{const r=cv.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(e){}}
+function lock(f){return;try{const r=cv.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(e){}}
 function hint(t){const h=$('hi');h.textContent=t;h.style.opacity=1;clearTimeout(ht);ht=setTimeout(()=>h.style.opacity=0,2600)}
 function reset(){CH=CHARS[ci];MD=MODES[di];GH_SPEED=MD.gs;svT=0;buildMap(mi);jreset();HID=null;NT=NW=0;$('bH')&&$('bH').classList.remove('on');keys=0;bat=100;sta=100;exh=false;fear=0;shake=0;P.x=6;P.z=6;P.yaw=-Math.PI/2;P.pitch=0;P.fl=true;P.mv=0;CRV=0;TCR=false;$("bC").style.borderColor="";MIC.hold=0;MIC.loud=0;
  clearBlood();initG();

@@ -44,8 +44,8 @@ body.touch #mb{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 40px)}body.to
 #js b{position:absolute;font-weight:400;font-size:11px;color:var(--dim);pointer-events:none}
 #js .a1{top:6px;left:50%;transform:translateX(-50%)}#js .a2{bottom:6px;left:50%;transform:translateX(-50%)}
 #js .a3{left:8px;top:50%;transform:translateY(-50%)}#js .a4{right:8px;top:50%;transform:translateY(-50%)}
-#bt{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;flex-direction:column;gap:10px}
-.tb{z-index:2;pointer-events:auto;touch-action:none;font:inherit;font-size:12px;color:var(--ink);width:58px;height:58px;border-radius:50%;background:rgba(10,16,20,.4);border:1px solid var(--dim)}
+#bt{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);display:grid;grid-template-columns:repeat(2,46px);gap:8px}
+.tb{z-index:2;pointer-events:auto;touch-action:none;font:inherit;font-size:11px;color:var(--ink);width:46px;height:46px;padding:0;border-radius:50%;background:rgba(10,16,20,.4);border:1px solid var(--dim)}
 .tb:active{border-color:var(--blood);color:#d9b4b4}
 #bP{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:auto;height:auto;border-radius:0;padding:6px 14px}
 #jf{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:#000;pointer-events:none;overflow:hidden}
